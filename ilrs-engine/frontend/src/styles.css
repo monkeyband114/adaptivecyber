@@ -1,0 +1,145 @@
+/* ILRS UI — colour roles come from a validated palette (single-hue sequential
+   for the sub-score bars; status hues reserved for the risk band label).
+   Light and dark are each selected sets, not an automatic flip. */
+
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #2a78d6;      /* sequential hue, validated >=3:1 on surface */
+  --track: #cde2fb;         /* lightest step of the same ramp */
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --critical: #d03b3b;
+  --radius: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #3987e5;
+    --track: #184f95;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+
+/* ---------------------------------------------------------------- header */
+.header { margin-bottom: 20px; }
+.header h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.header p { margin: 0; color: var(--text-secondary); }
+
+.tabs { display: flex; gap: 4px; margin: 20px 0; border-bottom: 1px solid var(--border); }
+.tab {
+  background: none; border: none; padding: 9px 14px; cursor: pointer;
+  font: inherit; color: var(--text-secondary); border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--text-primary); }
+.tab[aria-selected='true'] { color: var(--series-1); border-bottom-color: var(--series-1); font-weight: 600; }
+
+/* ----------------------------------------------------------------- cards */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-secondary); margin: 0 0 14px; font-weight: 600; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ form */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-weight: 500; margin-bottom: 4px; }
+.field .hint { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+select, input[type='text'] {
+  width: 100%; padding: 7px 9px; border-radius: 6px; font: inherit;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary);
+}
+select:disabled { opacity: 0.5; }
+.checks { display: grid; gap: 7px; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 15px; height: 15px; accent-color: var(--series-1); }
+
+button.primary {
+  background: var(--series-1); color: #fff; border: none; border-radius: 6px;
+  padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; width: 100%;
+}
+button.primary:disabled { opacity: 0.55; cursor: default; }
+button.ghost {
+  background: none; border: 1px solid var(--axis); border-radius: 6px;
+  padding: 7px 12px; font: inherit; cursor: pointer; color: var(--text-primary);
+}
+
+/* --------------------------------------------------------- hero + result */
+.hero { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.hero-value {
+  font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.hero-max { font-size: 18px; color: var(--text-muted); }
+.band { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.band .dot { width: 10px; height: 10px; border-radius: 50%; }
+.hero-sub { color: var(--text-secondary); margin-top: 8px; }
+
+/* Meter: ILRS against its 0-100 limit, same ramp as the bars. */
+.meter { height: 8px; border-radius: 4px; background: var(--track); margin-top: 14px; overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--series-1); border-radius: 4px; }
+
+/* ----------------------------------------------------------------- table */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* --------------------------------------------------------------- weights */
+.weight-row { display: grid; grid-template-columns: 116px 1fr 58px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.weight-row input[type='range'] { width: 100%; accent-color: var(--series-1); }
+.weight-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.weights-foot { display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid); gap: 10px; }
+
+/* ---------------------------------------------------------------- notices */
+.notice { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-secondary); }
+.notice.error { border-color: var(--critical); color: var(--critical); }
+.muted { color: var(--text-muted); }
+.empty { text-align: center; padding: 36px 12px; color: var(--text-muted); }
+
+/* Recharts tooltip inherits the card look. */
+.tip { background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.tip .tip-name { font-weight: 600; margin-bottom: 2px; }

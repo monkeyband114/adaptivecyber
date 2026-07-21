@@ -1,0 +1,32 @@
+# Optional containerised run of the secure-rag API (CPU-only).
+# The frontend is a static Vite app; run it with `npm run dev` or build and
+# serve the dist/ separately. This compose file covers the backend + its model
+# cache volume so the LLM/embedder download persists across restarts.
+#
+#   docker compose up --build
+#
+# The ilrs-engine directory is mounted read-only so the integration adapter can
+# import the `ilrs` package and load ilrs_model.joblib (Option B, in-process).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: secure-rag-api:latest
+    ports:
+      - "5001:5001"
+    environment:
+      SECURERAG_PORT: "5001"
+      SECURERAG_GEN_MODE: "stub"        # set to "transformers" to load the real LLM
+      SECURERAG_ADMIN_TOKEN: "change-me-in-prod"
+      ILRS_BACKEND_DIR: "/opt/ilrs-engine/backend"
+      HF_HOME: "/models/hf"
+    volumes:
+      - ../ilrs-engine:/opt/ilrs-engine:ro
+      - hf_cache:/models/hf
+      - ./data:/app/data
+      - ./models:/app/models
+    command: ["python", "-m", "api.app"]
+
+volumes:
+  hf_cache:

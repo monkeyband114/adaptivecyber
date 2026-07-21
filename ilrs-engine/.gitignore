@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Generated artefacts (reproducible via scripts/build_all.ps1)
+data/ilrs.db
+models/*.joblib
+.claude/
+# OS
+.DS_Store
+Thumbs.db

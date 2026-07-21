@@ -1,0 +1,5 @@
+{
+  "tau": 0.3,
+  "source": "evaluation.evaluate",
+  "rationale": "max-F1 among thresholds with recall>=0.95 and fpr<=0.1"
+}

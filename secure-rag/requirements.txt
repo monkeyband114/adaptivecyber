@@ -1,0 +1,27 @@
+# secure-rag backend — pinned for reproducibility (Python 3.11+).
+#
+# The first block matches ilrs-engine/backend/requirements.txt EXACTLY so that
+# (a) the ilrs package imports cleanly in this venv and (b) the trained
+# ilrs_model.joblib artefact deserialises with the same sklearn/joblib it was
+# trained with. Do not bump these independently of ilrs-engine.
+# OWASP LLM03 (supply chain): every version pinned; licences in SECURITY.md.
+Flask==3.0.3
+Flask-Cors==4.0.1
+SQLAlchemy==2.0.32
+scikit-learn==1.5.1
+numpy==2.0.1
+pandas==2.2.2
+joblib==1.4.2
+tabulate==0.9.0
+pytest==8.3.2
+
+# secure-rag additions: private LLM + retrieval + evaluation figures.
+# torch from PyPI is the CPU build on Windows; no GPU required.
+# These releases are the numpy>=2-compatible line (transformers <4.45 pins
+# numpy<2 and would conflict with the ilrs block above).
+torch==2.4.1
+transformers==4.46.3
+accelerate==1.1.1
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0.post1
+matplotlib==3.9.2

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+models/*.joblib
+models/faiss_index/
+data/securerag.db
+data/quarantine/
+evaluation/figures/
+# keep: data/prompt_dataset.csv, data/docs/, evaluation/results.json are
+# reproducible outputs but small enough to commit if desired.
